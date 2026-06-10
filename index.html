@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}footer a{c
 <span class="chip" onclick="setLang('en',this)">🇬🇧 Anglais</span></div>
 </div></div>
 <div class="wrap">
-<div class="wishbox" id="wishbox" style="display:none"><div class="wt">💌 Vos envies hors répertoire — on essaiera de les apprendre !</div><div class="wishchips" id="wishchips"></div></div>
+<div class="wishbox" id="wishbox" style="display:none"><div class="wt">💌 Vos envies hors répertoire</div><div class="wishchips" id="wishchips"></div></div>
 <div class="list" id="list"></div>
 <div class="sec"><h2 class="serif">Recevez votre devis</h2><div class="ln"></div></div>
 <p class="formintro">Envoyez-nous vos coups de cœur : on revient vers vous avec la setlist et un devis personnalisé sous 48 h.</p>
@@ -121,7 +121,7 @@ if(lang!=='toutes'&&langOf(s.lang)!==lang)return;
 if(qq&&norm(s.t).indexOf(qq)<0&&norm(s.a).indexOf(qq)<0)return;
 var on=sel.has(i);
 html+='<div class="song'+(on?' on':'')+'" onclick="toggle('+i+')"><div class="si"><div class="st">'+esc(s.t)+'<span class="flag">'+flag(s.lang)+'</span></div><div class="sa">'+esc(s.a)+'</div></div><div class="sd">'+dur(s.d)+'</div><div class="sx">'+(on?'✓':'+')+'</div></div>';});
-if(!html&&q.trim()){html='<div class="nores">On ne l\'a pas (encore) dans notre liste…<br>Dites-nous que vous aimeriez l\'entendre, on essaiera de l\'apprendre !<br><button onclick="addWish()">➕ Ajouter « '+esc(q.trim())+' » à mes envies</button></div>';}
+if(!html&&q.trim()){html='<div class="nores">Ce titre n\'est pas encore à notre répertoire…<br>Envie de l\'entendre le jour J ? On fera notre possible pour l\'intégrer.<br><button onclick="addWish()">➕ Ajouter « '+esc(q.trim())+' » à mes envies</button></div>';}
 else if(!html){html='<div class="empty">Aucun titre trouvé.</div>';}
 document.getElementById('list').innerHTML=html;bar();}
 function toggle(i){sel.has(i)?sel.delete(i):sel.add(i);render()}
